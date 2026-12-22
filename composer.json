@@ -3,7 +3,7 @@
     "description": "Embeds OwnMemory-generated Schema.org JSON-LD into TYPO3 pages, fetched from OwnMemory's schemaorgplugin get_schema endpoint and kept warm by a scheduler command.",
     "type": "typo3-cms-extension",
     "license": "GPL-2.0-or-later",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "authors": [
         {
             "name": "Harald Frey",
