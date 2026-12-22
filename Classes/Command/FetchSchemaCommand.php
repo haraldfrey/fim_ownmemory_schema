@@ -46,7 +46,7 @@ final class FetchSchemaCommand extends Command
         $io = new SymfonyStyle($input, $output);
 
         if (!$this->client->isEnabled()) {
-            $io->note('ownmemoryschema is disabled (set OWNMEMORYSCHEMA_ENABLED=1 and OWNMEMORYSCHEMA_API_TOKEN in .env) - nothing to do.');
+            $io->note('ownmemoryschema is disabled (set OWNMSCHEMA_ENABLED=1 and OWNMSCHEMA_API_TOKEN in .env) - nothing to do.');
             return Command::SUCCESS;
         }
 

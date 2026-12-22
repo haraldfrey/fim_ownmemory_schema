@@ -8,8 +8,13 @@ parameters:
   # OwnMemory API to talk to) - scope and apiToken default to blank, not
   # to this project's own values, since this package is shared across
   # multiple sites now: a blank default forces every consuming project to
-  # set its own OWNMEMORYSCHEMA_SCOPE explicitly, instead of silently
+  # set its own OWNMSCHEMA_SCOPE explicitly, instead of silently
   # inheriting whatever the first project happened to default to.
+  #
+  # The env var names themselves stay OWNMSCHEMA_* (not renamed to match
+  # this package's new name) - deliberately, so existing deployments (e.g.
+  # ownm-web's production .env) don't need to change just because this
+  # extension got pulled out into its own repo/namespace.
   ownmemoryschema.apiBaseUrl: 'https://<ownmemory-api-host>'
   ownmemoryschema.scope: ''
   ownmemoryschema.apiToken: ''
@@ -34,7 +39,7 @@ services:
   Fim\OwnmemorySchema\Service\SchemaOrgClient:
     arguments:
       $cache: '@cache.ownmemoryschema'
-      $enabled: '%env(bool:default::OWNMEMORYSCHEMA_ENABLED)%'
-      $apiBaseUrl: '%env(default:ownmemoryschema.apiBaseUrl:OWNMEMORYSCHEMA_API_BASE_URL)%'
-      $apiToken: '%env(default:ownmemoryschema.apiToken:OWNMEMORYSCHEMA_API_TOKEN)%'
-      $scope: '%env(default:ownmemoryschema.scope:OWNMEMORYSCHEMA_SCOPE)%'
+      $enabled: '%env(bool:default::OWNMSCHEMA_ENABLED)%'
+      $apiBaseUrl: '%env(default:ownmemoryschema.apiBaseUrl:OWNMSCHEMA_API_BASE_URL)%'
+      $apiToken: '%env(default:ownmemoryschema.apiToken:OWNMSCHEMA_API_TOKEN)%'
+      $scope: '%env(default:ownmemoryschema.scope:OWNMSCHEMA_SCOPE)%'
