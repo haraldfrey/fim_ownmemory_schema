@@ -1,0 +1,40 @@
+parameters:
+  # Named defaults for the env vars below, so the DI container still
+  # compiles when they're unset (e.g. on a fresh checkout before .env is
+  # filled in) - same pattern as the reference extension this was modeled
+  # on (udg_ai_structureddata/Configuration/Services.yaml).
+  #
+  # apiBaseUrl is the one default worth keeping (there's only ever one
+  # OwnMemory API to talk to) - scope and apiToken default to blank, not
+  # to this project's own values, since this package is shared across
+  # multiple sites now: a blank default forces every consuming project to
+  # set its own OWNMEMORYSCHEMA_SCOPE explicitly, instead of silently
+  # inheriting whatever the first project happened to default to.
+  ownmemoryschema.apiBaseUrl: 'https://<ownmemory-api-host>'
+  ownmemoryschema.scope: ''
+  ownmemoryschema.apiToken: ''
+
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Fim\OwnmemorySchema\:
+    resource: '../Classes/*'
+
+  # Not auto-registered just by adding a cacheConfigurations entry (see
+  # ext_localconf.php) - same explicit factory pattern core uses for its
+  # own caches (vendor/typo3/cms-core/Configuration/Services.yaml).
+  cache.ownmemoryschema:
+    class: TYPO3\CMS\Core\Cache\Frontend\FrontendInterface
+    factory: ['@TYPO3\CMS\Core\Cache\CacheManager', 'getCache']
+    arguments: ['ownmemoryschema']
+
+  Fim\OwnmemorySchema\Service\SchemaOrgClient:
+    arguments:
+      $cache: '@cache.ownmemoryschema'
+      $enabled: '%env(bool:default::OWNMEMORYSCHEMA_ENABLED)%'
+      $apiBaseUrl: '%env(default:ownmemoryschema.apiBaseUrl:OWNMEMORYSCHEMA_API_BASE_URL)%'
+      $apiToken: '%env(default:ownmemoryschema.apiToken:OWNMEMORYSCHEMA_API_TOKEN)%'
+      $scope: '%env(default:ownmemoryschema.scope:OWNMEMORYSCHEMA_SCOPE)%'

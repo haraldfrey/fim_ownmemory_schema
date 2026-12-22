@@ -1,0 +1,29 @@
+{
+    "name": "fim/ownmemory-schema",
+    "description": "Embeds OwnMemory-generated Schema.org JSON-LD into TYPO3 pages, fetched from OwnMemory's schemaorgplugin get_schema endpoint and kept warm by a scheduler command.",
+    "type": "typo3-cms-extension",
+    "license": "GPL-2.0-or-later",
+    "version": "0.1.0",
+    "authors": [
+        {
+            "name": "Harald Frey",
+            "role": "Developer",
+            "email": "harald.frey@frey-imedien.de",
+            "homepage": "http://www.frey-imedien.de"
+        }
+    ],
+    "require": {
+        "typo3/cms-core": "^14.3",
+        "typo3/cms-frontend": "^14.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "Fim\\OwnmemorySchema\\": "Classes/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "fim_ownmemory_schema"
+        }
+    }
+}

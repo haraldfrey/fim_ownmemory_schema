@@ -1,0 +1,4 @@
+/vendor
+/.ddev
+.DS_Store
+.idea
