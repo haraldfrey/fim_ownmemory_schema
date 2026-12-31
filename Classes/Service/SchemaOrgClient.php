@@ -29,6 +29,14 @@ readonly class SchemaOrgClient
 
     private const string CACHE_IDENTIFIER_PREFIX = 'ownmemoryschema_';
 
+    /**
+     * Set once in the constructor: true if apiBaseUrl is configured but
+     * doesn't start with "https://" - the bearer token would otherwise go
+     * out in plaintext. Fails closed (isEnabled() becomes false) rather
+     * than silently sending the token over an insecure connection.
+     */
+    private readonly bool $apiBaseUrlIsInsecure;
+
     public function __construct(
         private RequestFactoryInterface $requestFactory,
         private FrontendInterface $cache,
@@ -37,11 +45,16 @@ readonly class SchemaOrgClient
         private string $apiBaseUrl,
         private string $apiToken,
         private string $scope,
-    ) {}
+    ) {
+        $this->apiBaseUrlIsInsecure = $apiBaseUrl !== '' && !str_starts_with($apiBaseUrl, 'https://');
+        if ($this->apiBaseUrlIsInsecure) {
+            $this->logger->error('ownmemory-schema: OWNMSCHEMA_API_BASE_URL must use https:// (the bearer token would otherwise be sent in plaintext) - disabling until fixed.');
+        }
+    }
 
     public function isEnabled(): bool
     {
-        return $this->enabled && $this->apiToken !== '';
+        return $this->enabled && $this->apiToken !== '' && !$this->apiBaseUrlIsInsecure;
     }
 
     public function hasCacheEntry(string $pageUrl): bool
